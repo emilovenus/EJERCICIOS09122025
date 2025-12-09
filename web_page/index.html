@@ -1,0 +1,22 @@
+// archivo: index.html
+<!DOCTYPE html>
+<html lang="es">
+<body>
+  <h1>Lista de usuarios</h1>
+  <ul id="lista"></ul> <!-- Aquí se mostrará la lista de usuarios -->
+
+  <script>
+    // Hacemos una solicitud al servidor local en el puerto 3000
+    fetch('http://localhost:8080/usuario')
+      // Convertimos la respuesta a formato JSON (arreglo de usuarios en la ruta /usuarios)
+      .then(r => r.json())
+      // Cuando los datos ya están listos, los mostramos en la página
+      .then(usuarios => 
+        // Insertamos dentro del <ul> un conjunto de <li> generados automáticamente
+        document.getElementById('lista').innerHTML = 
+          // .map() recorre cada usuario y genera una línea con su información
+          usuarios.map(u => `<li>${u.id} - ${u.nombre} (${u.correo})</li>`).join('')
+      );
+  </script>
+</body>
+</html>
